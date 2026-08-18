@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meridian Dental Studio — Modern, Gentle, Trusted Dental Care</title>
+<meta name="description" content="Meridian Dental Studio offers premium, gentle dental care: general dentistry, cosmetic dentistry, orthodontics, implants, pediatric care and emergency visits. Book an appointment online." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+
+<style>
+:root{
+  --ink:#0B2B29;
+  --ink-soft:#4B6663;
+  --teal-900:#0A3532;
+  --teal-700:#0E6259;
+  --teal-600:#118678;
+  --teal-500:#20A594;
+  --teal-100:#DEF1EC;
+  --teal-50:#F1FAF7;
+  --blue-700:#1D4A73;
+  --blue-500:#3572A0;
+  --paper:#FDFCF8;
+  --mint-50:#F5FAF8;
+  --line:#E2E9E6;
+  --coral:#E1663F;
+  --coral-dark:#C24E2C;
+  --coral-100:#FBE6DD;
+  --gold:#C9982E;
+  --shadow-sm:0 8px 24px -12px rgba(10,53,50,0.18);
+  --shadow-lg:0 30px 60px -24px rgba(10,53,50,0.30);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.display{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  margin:0;
+  color:var(--teal-900);
+}
+p{margin:0;line-height:1.65;color:var(--ink-soft);}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+img,svg{display:block;}
+.container{max-width:1180px;margin:0 auto;padding:0 24px;}
+.section{padding:96px 0;}
+@media(max-width:768px){.section{padding:64px 0;}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--teal-600);
+  margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--coral);display:inline-block;border-radius:2px;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;border-radius:100px;font-weight:600;font-size:15px;
+  border:1px solid transparent;transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:var(--teal-700);color:#fff;box-shadow:var(--shadow-sm);}
+.btn-primary:hover{background:var(--teal-600);box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+.btn-coral{background:var(--coral);color:#fff;}
+.btn-coral:hover{background:var(--coral-dark);transform:translateY(-2px);}
+.btn-outline{background:transparent;border-color:var(--line);color:var(--teal-900);}
+.btn-outline:hover{border-color:var(--teal-600);color:var(--teal-700);}
+.btn-outline-light{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.4);color:#fff;}
+.btn-outline-light:hover{background:rgba(255,255,255,0.18);}
+.btn-sm{padding:10px 18px;font-size:13.5px;}
+.btn:disabled{opacity:0.55;cursor:not-allowed;transform:none !important;}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow-sm);transition:transform .3s ease, box-shadow .3s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:100px;
+  font-size:12.5px;font-weight:600;background:var(--teal-100);color:var(--teal-700);
+}
+.grid{display:grid;gap:28px;}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+.icon-wrap{
+  width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  background:var(--teal-100);color:var(--teal-700);flex-shrink:0;
+}
+::selection{background:var(--teal-500);color:#fff;}
+:focus-visible{outline:3px solid var(--teal-500);outline-offset:2px;border-radius:6px;}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(253,252,248,0.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1180px;margin:0 auto;}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--teal-900);}
+.logo-mark{width:36px;height:36px;flex-shrink:0;}
+.nav-links{display:flex;gap:6px;align-items:center;}
+.nav-link{padding:10px 14px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--ink-soft);transition:.2s;}
+.nav-link:hover{color:var(--teal-700);background:var(--teal-50);}
+.nav-link.active{color:var(--teal-700);background:var(--teal-100);}
+.nav-cta{display:flex;align-items:center;gap:10px;}
+.emergency-pill{display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:100px;background:var(--coral-100);color:var(--coral-dark);font-weight:700;font-size:13px;}
+.hamburger{display:none;background:none;border:none;padding:8px;color:var(--teal-900);}
+.mobile-panel{display:none;flex-direction:column;gap:4px;padding:12px 24px 20px;border-top:1px solid var(--line);background:var(--paper);}
+.mobile-panel.open{display:flex;}
+@media(max-width:920px){
+  .nav-links{display:none;}
+  .nav-cta .btn-sm.desktop-only{display:none;}
+  .hamburger{display:inline-flex;}
+}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--mint-50) 0%, var(--paper) 100%);}
+.hero-inner{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;padding:80px 24px 40px;max-width:1180px;margin:0 auto;}
+@media(max-width:920px){.hero-inner{grid-template-columns:1fr;padding-top:48px;}}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05;}
+.hero-sub{font-size:17.5px;margin-top:20px;max-width:480px;}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;}
+.hero-stats{display:flex;gap:32px;margin-top:44px;flex-wrap:wrap;}
+.hero-stat b{display:block;font-family:'Fraunces',serif;font-size:26px;color:var(--teal-900);}
+.hero-stat span{font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.08em;}
+.hero-art{position:relative;aspect-ratio:1/1;}
+
+/* Smile divider */
+.smile-divider{display:block;width:100%;height:auto;margin-top:-1px;}
+
+/* FEATURE / SERVICE cards */
+.service-card{padding:30px;display:flex;flex-direction:column;gap:16px;}
+.service-card h3{font-size:19px;}
+.service-card p{font-size:14.5px;}
+.learn-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;color:var(--teal-700);margin-top:auto;}
+
+/* Doctor cards */
+.doctor-card{padding:26px;text-align:center;}
+.avatar{width:96px;height:96px;border-radius:28px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:30px;font-weight:600;color:#fff;}
+.doctor-card h3{font-size:18px;margin-bottom:4px;}
+.doctor-role{font-size:13px;color:var(--teal-600);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;}
+
+/* Stats bar */
+.stats-bar{background:var(--teal-900);border-radius:28px;padding:52px 40px;color:#fff;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+.stats-grid b{display:block;font-family:'Fraunces',serif;font-size:clamp(28px,4vw,40px);color:#fff;}
+.stats-grid span{font-size:13px;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.06em;}
+
+/* Testimonials */
+.quote-card{padding:28px;display:flex;flex-direction:column;gap:14px;}
+.stars{display:flex;gap:3px;color:var(--gold);}
+.quote-author{display:flex;align-items:center;gap:12px;margin-top:6px;}
+.mini-avatar{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:14px;}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;background:none;border:none;text-align:left;font-family:'Fraunces',serif;font-size:17px;color:var(--teal-900);font-weight:600;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-a-inner{padding:0 4px 22px;font-size:14.5px;max-width:640px;}
+
+/* Forms */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr;}}
+.field{display:flex;flex-direction:column;gap:7px;}
+.field label{font-size:13px;font-weight:700;color:var(--teal-900);}
+.field input,.field select,.field textarea{
+  padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);font-family:inherit;font-size:14.5px;
+  background:#fff;color:var(--ink);transition:border .2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal-600);}
+.field.error input,.field.error select,.field.error textarea{border-color:var(--coral);}
+.field-error{font-size:12.5px;color:var(--coral-dark);font-weight:600;}
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+@media(max-width:640px){.time-grid{grid-template-columns:repeat(3,1fr);}}
+.time-slot{padding:11px 6px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;text-align:center;transition:.2s;}
+.time-slot:hover{border-color:var(--teal-500);}
+.time-slot.selected{background:var(--teal-700);border-color:var(--teal-700);color:#fff;}
+.time-slot:disabled{opacity:0.35;cursor:not-allowed;}
+.doctor-pick{display:flex;gap:14px;flex-wrap:wrap;}
+.doctor-pick-item{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:100px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:13.5px;transition:.2s;}
+.doctor-pick-item.selected{border-color:var(--teal-700);background:var(--teal-50);}
+.mini-avatar-sm{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:11.5px;}
+
+/* Footer */
+.footer{background:var(--teal-900);color:rgba(255,255,255,0.75);padding:72px 0 28px;}
+.footer h4{color:#fff;font-family:'Inter';font-size:13.5px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:18px;font-weight:700;}
+.footer a{font-size:14px;color:rgba(255,255,255,0.7);display:block;padding:6px 0;transition:.2s;}
+.footer a:hover{color:#fff;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;}
+@media(max-width:820px){.footer-grid{grid-template-columns:1fr 1fr;}}
+.footer-bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;}
+
+/* Page header (inner pages) */
+.page-hero{background:linear-gradient(180deg,var(--mint-50),var(--paper));padding:64px 0 30px;text-align:center;}
+.page-hero h1{font-size:clamp(30px,4.4vw,46px);}
+.page-hero p{max-width:560px;margin:16px auto 0;font-size:16px;}
+
+/* Blog */
+.blog-card{overflow:hidden;display:flex;flex-direction:column;}
+.blog-thumb{height:150px;display:flex;align-items:center;justify-content:center;}
+.blog-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.blog-tag{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--coral-dark);}
+.blog-meta{font-size:12.5px;color:var(--ink-soft);}
+.blog-detail{padding:36px;}
+
+/* rating bars */
+.rbar-row{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-bottom:9px;}
+.rbar-track{flex:1;height:8px;border-radius:8px;background:var(--teal-100);overflow:hidden;}
+.rbar-fill{height:100%;background:var(--gold);border-radius:8px;}
+
+/* success panel */
+.success-panel{padding:34px;text-align:center;border-radius:22px;background:var(--teal-50);border:1.5px solid var(--teal-100);}
+.success-icon{width:60px;height:60px;border-radius:50%;background:var(--teal-600);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+
+/* misc */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+@media(max-width:860px){.two-col{grid-template-columns:1fr;}}
+.tag-row{display:flex;gap:10px;flex-wrap:wrap;}
+.map-frame{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm);}
+.accent-line{width:56px;height:3px;background:var(--coral);border-radius:3px;margin-bottom:18px;}
+.center{text-align:center;}
+.muted{color:var(--ink-soft);}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const {useState,useEffect,useRef,useMemo} = React;
+
+/* ---------------- ICONS ---------------- */
+const Icon = ({children,size=22,...p}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}>{children}</svg>
+);
+const ToothIcon = (p)=>(<Icon {...p}><path d="M12 3c-2.2 0-3.5 1.4-4.8 1.4C5.7 4.4 4 3.6 4 6.5c0 2.6 1 3.7 1.3 6.6.3 2.7 1.1 6.6 2.6 6.6 1.4 0 1.4-3 2.2-3s0.8 3 2.2 3c1.5 0 2.3-3.9 2.6-6.6.3-2.9 1.3-4 1.3-6.6 0-2.9-1.7-2.1-3.2-2.1-1.3 0-2.6-1.4-4.8-1.4"/><path d="M12 3c2.2 0 3.5 1.4 4.8 1.4"/></Icon>);
+const CalendarIcon=(p)=>(<Icon {...p}><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></Icon>);
+const ClockIcon=(p)=>(<Icon {...p}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></Icon>);
+const ShieldIcon=(p)=>(<Icon {...p}><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></Icon>);
+const PhoneIcon=(p)=>(<Icon {...p}><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 6c0-1.1.9-2 2-2z"/></Icon>);
+const MapPinIcon=(p)=>(<Icon {...p}><path d="M12 21s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></Icon>);
+const StarIcon=(p)=>(<svg width={p.size||16} height={p.size||16} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.9 5.6 21.4l1.5-7.1L1.7 9.4l7.2-.8z"/></svg>);
+const ChevronDown=(p)=>(<Icon {...p}><path d="M6 9l6 6 6-6"/></Icon>);
+const MenuIcon=(p)=>(<Icon {...p}><path d="M4 7h16M4 12h16M4 17h16"/></Icon>);
+const XIcon=(p)=>(<Icon {...p}><path d="M6 6l12 12M18 6L6 18"/></Icon>);
+const CheckIcon=(p)=>(<Icon {...p}><path d="M20 6L9 17l-5-5"/></Icon>);
+const SparkleIcon=(p)=>(<Icon {...p}><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></Icon>);
+const HeartIcon=(p)=>(<Icon {...p}><path d="M12 20s-7-4.4-9.5-8.8C1 8 2.3 5 5.5 5c1.9 0 3.3 1.1 4 2.4C10.2 6.1 11.6 5 13.5 5 16.7 5 18 8 18 11.2 15.5 15.6 12 20 12 20z"/></Icon>);
+const AlignIcon=(p)=>(<Icon {...p}><path d="M4 6h16M4 12h10M4 18h16"/></Icon>);
+const ImplantIcon=(p)=>(<Icon {...p}><path d="M12 2v6M9 8h6l-1 5h-4z"/><path d="M10 13l-1 9M14 13l1 9M11 22h2"/></Icon>);
+const KidIcon=(p)=>(<Icon {...p}><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></Icon>);
+const AlertIcon=(p)=>(<Icon {...p}><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/></Icon>);
+const AwardIcon=(p)=>(<Icon {...p}><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/></Icon>);
+const MailIcon=(p)=>(<Icon {...p}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></Icon>);
+
+/* ---------------- DATA ---------------- */
+const SERVICES = [
+  {id:"general",name:"General Checkups & Cleaning",icon:ToothIcon,desc:"Routine exams, cleanings, and X-rays to keep small issues from becoming big ones.",detail:"Every visit includes a full oral exam, gentle scaling and polishing, and a plain-language walkthrough of anything we're watching. Most patients are in and out in 45 minutes."},
+  {id:"cosmetic",name:"Cosmetic Dentistry",icon:SparkleIcon,desc:"Whitening, bonding, and veneers designed around your natural smile.",detail:"We start with a smile design consult, show you a preview of the result, and use materials that hold their shade for years — not months."},
+  {id:"ortho",name:"Orthodontics & Invisalign",icon:AlignIcon,desc:"Clear aligners and traditional braces for teens and adults.",detail:"3D scanning replaces messy impressions. Most adult Invisalign cases finish in 9–14 months with check-ins every six weeks."},
+  {id:"implants",name:"Dental Implants",icon:ImplantIcon,desc:"Permanent, natural-feeling replacements for missing teeth.",detail:"Guided placement using 3D imaging keeps the procedure precise and the recovery short. Most implants are ready for a crown in 3–4 months."},
+  {id:"pediatric",name:"Pediatric Dentistry",icon:KidIcon,desc:"A calm, friendly first-visit experience built for kids.",detail:"Our pediatric room is separate from the main clinic, with shorter appointments and a no-rush approach to nervous first-timers."},
+  {id:"emergency",name:"Emergency Care",icon:AlertIcon,desc:"Same-day relief for pain, breaks, and after-hours urgencies.",detail:"Call our emergency line and we'll get you seen the same day for chipped teeth, lost fillings, abscesses, and sudden pain."},
+  {id:"root-canal",name:"Root Canal Therapy",icon:ShieldIcon,desc:"Modern, low-discomfort treatment that saves the natural tooth.",detail:"Rotary instruments and digital imaging mean most root canals are completed in a single visit with minimal post-op soreness."},
+  {id:"whitening",name:"Professional Whitening",icon:AwardIcon,desc:"In-office and take-home whitening, calibrated to your enamel.",detail:"We measure your baseline shade first, so results are predictable and even — no blotchy patches."},
+];
+
+const DOCTORS = [
+  {id:"voss",name:"Dr. Alina Voss",role:"Prosthodontics & Cosmetic",bio:"Focuses on veneers, crowns, and full-smile makeovers. Trained in digital smile design.",years:14,grad:"12,600+",gradient:"linear-gradient(135deg,#12897D,#0A3532)"},
+  {id:"reyes",name:"Dr. Marcus Reyes",role:"Orthodontics",bio:"Runs our Invisalign and braces program for teens and adults alike.",years:11,grad:"9,200+",gradient:"linear-gradient(135deg,#3572A0,#1D4A73)"},
+  {id:"nathan",name:"Dr. Priya Nathan",role:"Pediatric Dentistry",bio:"Specializes in gentle, anxiety-free visits for children from age 2.",years:9,grad:"7,400+",gradient:"linear-gradient(135deg,#E1663F,#C24E2C)"},
+  {id:"kim",name:"Dr. Elias Kim",role:"Oral Surgery & Implants",bio:"Leads implant and extraction cases using guided 3D placement.",years:16,grad:"5,900+",gradient:"linear-gradient(135deg,#0E6259,#20A594)"},
+];
+
+const TESTIMONIALS = [
+  {name:"Rachel D.",service:"Invisalign",rating:5,text:"I was self-conscious about my smile for a decade. Dr. Reyes mapped out the whole Invisalign process before I committed, and it finished right on schedule."},
+  {name:"Marcus T.",service:"Emergency Visit",rating:5,text:"Cracked a molar on a Saturday and they still got me in same-day. No lecture, just fixed it and explained everything clearly."},
+  {name:"Priya S.",service:"Pediatric Care",rating:5,text:"My son used to cry before every dentist visit. Dr. Nathan's team changed that completely — he asks to go now."},
+  {name:"James O.",service:"Implants",rating:4,text:"The 3D scan process made the implant feel a lot less intimidating. Recovery was easier than I braced myself for."},
+  {name:"Elena K.",service:"Whitening",rating:5,text:"They matched my whitening plan to my actual enamel instead of a one-size routine. Even, natural-looking result."},
+  {name:"David N.",service:"General Checkup",rating:5,text:"First dentist office where I didn't feel rushed. They actually explained what they were looking at on the X-ray."},
+];
+
+const FAQS = [
+  {q:"Do you accept dental insurance?",a:"We work with most major PPO insurance plans and will verify your benefits before your visit so there are no surprises. If you're uninsured, ask about our in-house membership plan."},
+  {q:"What should I bring to my first appointment?",a:"A photo ID, your insurance card if applicable, and a list of any current medications. If you have recent X-rays from another provider, feel free to bring or forward those too."},
+  {q:"How far in advance should I book?",a:"Routine cleanings are usually available within 1–2 weeks. Cosmetic and orthodontic consults can typically be scheduled within a week. Emergencies are seen same-day whenever possible."},
+  {q:"Is Invisalign really as effective as braces?",a:"For most mild-to-moderate cases, yes. Dr. Reyes will do a 3D scan at your consult and tell you honestly if traditional braces would serve you better."},
+  {q:"Do you treat children?",a:"Yes — our pediatric program sees children from age 2 in a dedicated, kid-paced space with Dr. Nathan."},
+  {q:"What happens in a dental emergency after hours?",a:"Call our emergency line any time. It's monitored 24/7 and connects you directly to the on-call dentist for guidance and a same-day slot."},
+];
+
+const BLOG_POSTS = [
+  {id:1,tag:"Prevention",title:"Why Your Gums Bleed When You Floss (And When to Worry)",read:"4 min read",excerpt:"A little pink in the sink usually means gingivitis, not gum disease — but the difference matters. Here's how to tell them apart.",gradient:"linear-gradient(135deg,#DEF1EC,#B7DED4)",body:"Bleeding gums are one of the most common things patients ask us about, and also one of the most misunderstood. In most cases, bleeding during flossing is a sign of gingivitis — an early, fully reversible stage of gum inflammation caused by plaque buildup along the gumline. The fix is almost always the same: more consistent flossing, not less. As inflamed tissue heals over one to two weeks of daily flossing, the bleeding typically stops on its own. Where it becomes a bigger concern is if bleeding persists for more than two weeks despite good technique, if you notice gum recession, looseness in a tooth, or persistent bad breath — those can signal periodontitis, a more advanced form of gum disease that needs professional treatment. If in doubt, bring it up at your next cleaning; a quick pocket-depth check tells us everything we need to know."},
+  {id:2,tag:"Cosmetic",title:"Veneers vs. Whitening: Which One Actually Fits Your Goal?",read:"5 min read",excerpt:"Whitening changes shade. Veneers change shape, alignment, and shade. Knowing which problem you're solving saves you money.",gradient:"linear-gradient(135deg,#FBE6DD,#F3C7B3)",body:"Patients often come in asking for whitening when what they actually want is a straighter, more uniform smile — which whitening can't fix. Whitening only lifts the shade of your existing enamel; it does nothing for chips, gaps, or uneven tooth shape. Veneers, on the other hand, are thin shells that can correct shade, shape, minor spacing, and small chips all at once, but they're a bigger commitment — irreversible prep of the tooth surface and a higher price point. Our rule of thumb: if your only complaint is that your teeth look duller than they used to, start with whitening. If you're unhappy with the shape or alignment as well as the color, a smile-design consult for veneers is worth the conversation before you spend money on whitening that won't solve the real issue."},
+  {id:3,tag:"Kids",title:"The Right Age for a Child's First Dental Visit",read:"3 min read",excerpt:"The American Dental Association's answer might surprise you — it's earlier than most parents assume.",gradient:"linear-gradient(135deg,#E9F2FB,#C7DEF3)",body:"Most parents assume the first dental visit should wait until all baby teeth are in, somewhere around age 3. Pediatric guidelines actually recommend a first visit by age one, or within six months of the first tooth erupting — whichever comes first. The early visit isn't really about treatment; it's about building familiarity with the dental chair before any anxiety has a chance to form, and giving us a chance to catch early feeding or teething issues. Dr. Nathan keeps these first visits short and playful — often just a quick look and a conversation with parents about brushing technique — precisely so the second visit feels routine instead of scary."},
+  {id:4,tag:"Orthodontics",title:"Invisalign at Any Age: What Changes for Adults",read:"4 min read",excerpt:"Adult jaws move differently than teenage ones. Here's what that means for your treatment timeline.",gradient:"linear-gradient(135deg,#F1FAF7,#DEF1EC)",body:"Adult orthodontic cases move slightly slower than adolescent ones because bone remodels more gradually once growth plates have closed — but the results are just as reliable. The bigger factor for adults is usually history: previous orthodontic relapse, missing teeth, or wear patterns from years of use, all of which we account for during the 3D scan. The upside is that adult patients are typically far more consistent about wearing their aligners the recommended 20-22 hours a day, which is the single biggest driver of finishing on schedule."},
+  {id:5,tag:"Prevention",title:"Is Mouthwash Actually Necessary?",read:"3 min read",excerpt:"Short answer: it depends what you're using it for. Here's when it helps and when it's just marketing.",gradient:"linear-gradient(135deg,#FDF6E3,#F3E3B0)",body:"Cosmetic mouthwashes that just mask odor for a few hours aren't doing much beyond freshening your breath — which is fine, but not a substitute for brushing or flossing. Therapeutic mouthwashes are a different story: fluoride rinses can meaningfully reduce cavity risk for patients prone to decay, and antimicrobial rinses are genuinely useful after gum treatment or surgery. If you're already brushing twice daily and flossing once, a cosmetic rinse is optional. If you have a history of cavities or gum disease, ask us which therapeutic formula fits your situation."},
+  {id:6,tag:"Emergency",title:"What To Do In The First 10 Minutes After a Knocked-Out Tooth",read:"3 min read",excerpt:"The window to save a knocked-out adult tooth is short. These steps genuinely change the outcome.",gradient:"linear-gradient(135deg,#FBE6DD,#F3C7B3)",body:"If a permanent tooth gets knocked out, time matters more than almost anything else. Pick the tooth up by the crown (the chewing surface), never the root, and avoid scrubbing off any tissue fragments. If possible, gently rinse it and try to reinsert it into the socket, biting down softly on gauze to hold it in place. If that's not possible, keep it in a small container of milk (not water) or a saved-tooth solution, and get to us or an emergency room within 30 minutes — the odds of successfully saving the tooth drop quickly after that window closes. This is exactly the kind of situation our 24/7 emergency line exists for."},
+];
+
+const TIME_SLOTS = ["9:00 AM","9:30 AM","10:00 AM","10:30 AM","11:00 AM","11:30 AM","1:00 PM","1:30 PM","2:00 PM","2:30 PM","3:30 PM","4:00 PM"];
+
+const RATING_BREAKDOWN = [{s:5,pct:82},{s:4,pct:12},{s:3,pct:4},{s:2,pct:1},{s:1,pct:1}];
+
+/* ---------------- HOOKS ---------------- */
+function useReveal(){
+  const ref = useRef(null);
+  const [inView,setInView] = useState(false);
+  useEffect(()=>{
+    const el = ref.current;
+    if(!el) return;
+    const obs = new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting){ setInView(true); obs.disconnect(); }
+    },{threshold:0.15});
+    obs.observe(el);
+    return ()=>obs.disconnect();
+  },[]);
+  return [ref,inView];
+}
+function Reveal({children,delay=0,as:Tag="div",className=""}){
+  const [ref,inView] = useReveal();
+  return <Tag ref={ref} className={"reveal "+(inView?"in ":"")+className} style={{transitionDelay:delay+"ms"}}>{children}</Tag>;
+}
+function useCountUp(target,inView,duration=1400){
+  const [val,setVal] = useState(0);
+  useEffect(()=>{
+    if(!inView) return;
+    let start=null;
+    const step=(ts)=>{
+      if(!start) start=ts;
+      const progress = Math.min((ts-start)/duration,1);
+      setVal(Math.floor(progress*target));
+      if(progress<1) requestAnimationFrame(step);
+      else setVal(target);
+    };
+    requestAnimationFrame(step);
+  },[inView]);
+  return val;
+}
+
+/* ---------------- STORAGE HELPERS ----------------
+   This preview environment has no live Node/Express + MongoDB server, so
+   appointment and contact submissions are persisted with the artifact's
+   built-in storage API (window.storage) instead — a stand-in for the real
+   database. See the notes at the bottom of the chat reply for how to wire
+   this to an actual Express + MongoDB backend and EmailJS. */
+async function saveRecord(prefix, data){
+  const key = prefix + ":" + Date.now() + "-" + Math.random().toString(36).slice(2,8);
+  try{
+    await window.storage.set(key, JSON.stringify({...data, submittedAt:new Date().toISOString()}), false);
+    return true;
+  }catch(e){
+    console.error("Storage error",e);
+    return false;
+  }
+}
+
+/* ---------------- SHARED UI ---------------- */
+function SmileDivider({flip}){
+  return (
+    <svg className="smile-divider" viewBox="0 0 1440 90" preserveAspectRatio="none" style={flip?{transform:"scaleY(-1)"}:{}}>
+      <path d="M0,0 C360,90 1080,90 1440,0 L1440,90 L0,90 Z" fill="var(--paper)"/>
+    </svg>
+  );
+}
+
+function Navbar({page,setPage}){
+  const [open,setOpen] = useState(false);
+  const links = [["home","Home"],["about","About"],["services","Services"],["doctors","Doctors"],["reviews","Reviews"],["blog","Blog"],["contact","Contact"]];
+  const go = (p)=>{ setPage(p); setOpen(false); window.scrollTo({top:0,behavior:"smooth"}); };
+  return (
+    <div className="nav">
+      <div className="nav-inner">
+        <a href="#" className="logo" onClick={(e)=>{e.preventDefault();go("home");}}>
+          <svg className="logo-mark" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="17" fill="var(--teal-700)"/>
+            <path d="M18 10c-2 0-3.2 1.2-4.3 1.2-1.4 0-2.7-0.7-2.7 1.8 0 2.1 0.8 3 1.1 5.3 0.3 2.2 0.9 5.3 2.1 5.3s1.1-2.4 1.8-2.4 0.6 2.4 1.8 2.4c1.2 0 1.8-3.1 2.1-5.3 0.3-2.3 1.1-3.2 1.1-5.3 0-2.5-1.3-1.8-2.7-1.8-1.1 0-2.3-1.2-4.3-1.2" fill="#fff"/>
+          </svg>
+          Meridian Dental
+        </a>
+        <div className="nav-links">
+          {links.map(([id,label])=>(
+            <a key={id} href="#" className={"nav-link "+(page===id?"active":"")} onClick={(e)=>{e.preventDefault();go(id);}}>{label}</a>
+          ))}
+        </div>
+        <div className="nav-cta">
+          <a href="tel:+15552139080" className="emergency-pill desktop-only" style={{display:"inline-flex"}}>
+            <PhoneIcon size={14}/> Emergency
+          </a>
+          <button className="btn btn-primary btn-sm desktop-only" onClick={()=>go("booking")}>Book Appointment</button>
+          <button className="hamburger" onClick={()=>setOpen(!open)} aria-label="Toggle menu">
+            {open? <XIcon/> : <MenuIcon/>}
+          </button>
+        </div>
+      </div>
+      <div className={"mobile-panel "+(open?"open":"")}>
+        {links.map(([id,label])=>(
+          <a key={id} href="#" className={"nav-link "+(page===id?"active":"")} onClick={(e)=>{e.preventDefault();go(id);}}>{label}</a>
+        ))}
+        <div style={{display:"flex",gap:10,marginTop:10}}>
+          <a href="tel:+15552139080" className="emergency-pill" style={{flex:1,justifyContent:"center"}}><PhoneIcon size={14}/> Emergency</a>
+          <button className="btn btn-primary btn-sm" style={{flex:1}} onClick={()=>go("booking")}>Book Now</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Footer({setPage}){
+  const go=(p)=>{setPage(p);window.scrollTo({top:0,behavior:"smooth"});};
+  return (
+    <footer className="footer">
+      <div className="container footer-grid">
+        <div>
+          <div className="logo" style={{color:"#fff",marginBottom:14}}>
+            <svg className="logo-mark" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="17" fill="#20A594"/>
+              <path d="M18 10c-2 0-3.2 1.2-4.3 1.2-1.4 0-2.7-0.7-2.7 1.8 0 2.1 0.8 3 1.1 5.3 0.3 2.2 0.9 5.3 2.1 5.3s1.1-2.4 1.8-2.4 0.6 2.4 1.8 2.4c1.2 0 1.8-3.1 2.1-5.3 0.3-2.3 1.1-3.2 1.1-5.3 0-2.5-1.3-1.8-2.7-1.8-1.1 0-2.3-1.2-4.3-1.2" fill="#fff"/>
+            </svg>
+            Meridian Dental
+          </div>
+          <p style={{color:"rgba(255,255,255,0.65)",fontSize:14,maxWidth:260}}>Premium, gentle dental care — general, cosmetic, and pediatric dentistry under one roof.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#" onClick={(e)=>{e.preventDefault();go("about");}}>About Us</a>
+          <a href="#" onClick={(e)=>{e.preventDefault();go("services");}}>Services</a>
+          <a href="#" onClick={(e)=>{e.preventDefault();go("doctors");}}>Our Dentists</a>
+          <a href="#" onClick={(e)=>{e.preventDefault();go("blog");}}>Dental Tips</a>
+        </div>
+        <div>
+          <h4>Patients</h4>
+          <a href="#" onClick={(e)=>{e.preventDefault();go("booking");}}>Book Appointment</a>
+          <a href="#" onClick={(e)=>{e.preventDefault();go("reviews");}}>Patient Reviews</a>
+          <a href="#" onClick={(e)=>{e.preventDefault();go("contact");}}>Contact Us</a>
+        </div>
+        <div>
+          <h4>Visit Us</h4>
+          <p style={{color:"rgba(255,255,255,0.7)",fontSize:14,marginBottom:8}}>214 Ashgrove Lane, Suite 3<br/>Meridian, TX 75001</p>
+          <p style={{color:"rgba(255,255,255,0.7)",fontSize:14,marginBottom:8}}>Mon–Fri: 8am–6pm<br/>Sat: 9am–2pm</p>
+          <a href="tel:+15552139080" style={{color:"#fff",fontWeight:700}}>(555) 213-9080</a>
+        </div>
+      </div>
+      <div className="container footer-bottom">
+        <span>© 2026 Meridian Dental Studio. All rights reserved.</span>
+        <span>Designed with care for real patients.</span>
+      </div>
+    </footer>
+  );
+}
+
+/* ---------------- HOME PAGE SECTIONS ---------------- */
+function Hero({setPage}){
+  return (
+    <div className="hero">
+      <div className="hero-inner">
+        <div>
+          <Reveal><span className="eyebrow">Modern dentistry, human pace</span></Reveal>
+          <Reveal delay={80}><h1>Dentistry that feels<br/>like care, not a chore.</h1></Reveal>
+          <Reveal delay={160}><p className="hero-sub">Meridian Dental Studio pairs advanced imaging and gentle technique with dentists who actually explain what they're doing. General, cosmetic, and pediatric care — all under one calm roof.</p></Reveal>
+          <Reveal delay={240}>
+            <div className="hero-ctas">
+              <button className="btn btn-primary" onClick={()=>setPage("booking")}><CalendarIcon size={18}/> Book an Appointment</button>
+              <a href="tel:+15552139080" className="btn btn-coral"><PhoneIcon size={18}/> Emergency: (555) 213-9080</a>
+            </div>
+          </Reveal>
+          <Reveal delay={320}>
+            <div className="hero-stats">
+              <div className="hero-stat"><b>18+</b><span>Years Open</span></div>
+              <div className="hero-stat"><b>12,400+</b><span>Smiles Treated</span></div>
+              <div className="hero-stat"><b>4.9/5</b><span>Patient Rating</span></div>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal delay={200}>
+          <div className="hero-art">
+            <svg viewBox="0 0 480 480" width="100%" height="100%">
+              <circle cx="240" cy="240" r="210" fill="var(--teal-100)"/>
+              <circle cx="240" cy="240" r="150" fill="var(--teal-50)" stroke="var(--teal-500)" strokeWidth="1.5" strokeDasharray="4 8"/>
+              <g transform="translate(150,140)">
+                <path d="M90 0c-16 0-26 10-35 10-11 0-22-6-22 15 0 17 6 24 9 43 3 18 7 43 17 43s9-19 15-19 5 19 15 19c10 0 14-25 17-43 3-19 9-26 9-43 0-21-11-15-22-15-9 0-19-10-35-10" fill="var(--teal-700)"/>
+              </g>
+              <circle cx="360" cy="120" r="26" fill="var(--coral)"/>
+              <path d="M348 120l8 8 16-16" stroke="#fff" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(0,0)"/>
+              <circle cx="100" cy="360" r="20" fill="var(--blue-500)"/>
+              <g transform="translate(100,360)">
+                <path d="M-6 -1a6 6 0 1 1 7 6" stroke="#fff" strokeWidth="2.4" fill="none"/>
+              </g>
+              <circle cx="90" cy="90" r="8" fill="var(--gold)"/>
+              <circle cx="390" cy="330" r="10" fill="var(--teal-500)"/>
+            </svg>
+          </div>
+        </Reveal>
+      </div>
+      <SmileDivider/>
+    </div>
+  );
+}
+
+function FeaturedServices({setPage}){
+  return (
+    <section className="section">
+      <div className="container">
+        <Reveal className="center" style={{maxWidth:600,margin:"0 auto 48px"}}>
+          <div className="center">
+            <span className="eyebrow">What we treat</span>
+            <h2 style={{fontSize:"clamp(26px,3.4vw,38px)"}}>Featured Dental Services</h2>
+            <p style={{marginTop:14}}>From routine cleanings to full smile makeovers — every treatment plan starts with an honest conversation.</p>
+          </div>
+        </Reveal>
+        <div className="grid" style={{gridTemplateColumns:"repeat(3,1fr)"}}>
+          {SERVICES.slice(0,6).map((s,i)=>{
+            const Ic = s.icon;
+            return (
+              <Reveal key={s.id} delay={i*70}>
+                <div className="card service-card">
+                  <div className="icon-wrap"><Ic size={24}/></div>
+                  <h3>{s.name}</h3>
+                  <p>{s.desc}</p>
+                  <a href="#" className="learn-link" onClick={(e)=>{e.preventDefault();setPage("services");}}>Learn more →</a>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+      <style>{"@media(max-width:900px){.section .grid{grid-template-columns:1fr 1fr !important;}}@media(max-width:600px){.section .grid{grid-template-columns:1fr !important;}}"}</style>
+    </section>
+  );
+}
+
+function WhyChooseUs(){
+  const items = [
+    {icon:ShieldIcon,title:"Advanced Technology",text:"Digital X-rays, 3D scanning, and guided implant placement reduce guesswork and discomfort."},
+    {icon:HeartIcon,title:"Gentle, Painless Care",text:"Every dentist here is trained in anxiety-reducing technique — no rushed drilling, ever."},
+    {icon:ClockIcon,title:"Flexible Scheduling",text:"Evening and Saturday slots, plus same-day emergency availability."},
+    {icon:AwardIcon,title:"Transparent Pricing",text:"You'll see the estimate before treatment starts — never a surprise invoice."},
+  ];
+  return (
+    <section className="section" style={{background:"var(--teal-50)"}}>
+      <div className="container two-col">
+        <Reveal>
+          <span className="eyebrow">Why patients choose us</span>
+          <h2 style={{fontSize:"clamp(26px,3.4vw,36px)",marginBottom:16}}>Care built around comfort, not just correction.</h2>
+          <p style={{maxWidth:440}}>We built Meridian around one idea: people avoid the dentist when they feel unheard or rushed. So we slowed everything down.</p>
+        </Reveal>
+        <div className="grid" style={{gridTemplateColumns:"1fr 1fr"}}>
+          {items.map((it,i)=>{
+            const Ic = it.icon;
+            return (
+              <Reveal key={it.title} delay={i*90}>
+                <div style={{display:"flex",gap:14}}>
+                  <div className="icon-wrap" style={{background:"#fff"}}><Ic size={22}/></div>
+                  <div>
+                    <h3 style={{fontSize:16,marginBottom:6}}>{it.title}</h3>
+                    <p style={{fontSize:14}}>{it.text}</p>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function DoctorCard({doc,onSelect,cta}){
+  const initials = doc.name.split(" ").filter(w=>w[0]===w[0].toUpperCase() && w!=="Dr.").map(w=>w[0]).join("");
+  return (
+    <div className="card doctor-card">
+      <div className="avatar" style={{background:doc.gradient}}>{initials.replace("Dr","").slice(-2) || doc.name.split(" ")[1][0]+doc.name.split(" ")[2]?.[0]}</div>
+      <h3>{doc.name}</h3>
+      <div className="doctor-role">{doc.role}</div>
+      <p style={{fontSize:14}}>{doc.bio}</p>
+      <div style={{display:"flex",justifyContent:"center",gap:18,margin:"16px 0"}}>
+        <div><b style={{display:"block",fontFamily:"Fraunces,serif",fontSize:17}}>{doc.years}y</b><span style={{fontSize:11,color:"var(--ink-soft)"}}>Experience</span></div>
+        <div><b style={{display:"block",fontFamily:"Fraunces,serif",fontSize:17}}>{doc.grad}</b><span style={{fontSize:11,color:"var(--ink-soft)"}}>Patients</span></div>
+      </div>
+      {cta && <button className="btn btn-outline btn-sm" style={{width:"100%"}} onClick={()=>onSelect(doc)}>{cta}</button>}
+    </div>
+  );
+}
+
+function DoctorsPreview({goBooking}){
+  return (
+    <section className="section">
+      <div className="container">
+        <Reveal className="center" style={{maxWidth:600,margin:"0 auto 48px"}}>
+          <div className="center">
+            <span className="eyebrow">Meet the team</span>
+            <h2 style={{fontSize:"clamp(26px,3.4vw,38px)"}}>Dentists Who Explain, Not Just Treat</h2>
+          </div>
+        </Reveal>
+        <div className="grid" style={{gridTemplateColumns:"repeat(4,1fr)"}}>
+          {DOCTORS.map((d,i)=>(
+            <Reveal key={d.id} delay={i*80}>
+              <DoctorCard doc={d} onSelect={goBooking} cta="Book with this dentist"/>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+      <style>{"@media(max-width:920px){.section .grid{grid-template-columns:1fr 1fr !important;}}@media(max-width:560px){.section .grid{grid-template-columns:1fr !important;}}"}</style>
+    </section>
+  );
+}
+
+function StatsBar(){
+  const [ref,inView] = useReveal();
+  const stats = [
+    {label:"Years Serving Meridian",target:18,suffix:"+"},
+    {label:"Smiles Treated",target:12400,suffix:"+"},
+    {label:"Average Rating",target:49,suffix:"/50",display:v=>(v/10).toFixed(1)+"/5"},
+    {label:"Would Recommend Us",target:97,suffix:"%"},
+  ];
+  return (
+    <section className="section" style={{paddingTop:0}}>
+      <div className="container">
+        <div ref={ref} className="stats-bar">
+          <div className="stats-grid">
+            {stats.map((s,i)=>{
+              const val = useCountUp(s.target, inView, 1500+i*150);
+              return (
+                <div key={s.label}>
+                  <b>{s.display? s.display(val) : val.toLocaleString()+s.suffix}</b>
+                  <span>{s.label}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StarRow({n}){
+  return <div className="stars">{Array.from({length:5}).map((_,i)=><StarIcon key={i} size={15} style={{opacity:i<n?1:0.25}}/>)}</div>;
+}
+
+function TestimonialsSection(){
+  return (
+    <section className="section" style={{background:"var(--teal-50)"}}>
+      <div className="container">
+        <Reveal className="center" style={{maxWidth:600,margin:"0 auto 48px"}}>
+          <div className="center">
+            <span className="eyebrow">Patient stories</span>
+            <h2 style={{fontSize:"clamp(26px,3.4vw,38px)"}}>What Our Patients Say</h2>
+          </div>
+        </Reveal>
+        <div className="grid" style={{gridTemplateColumns:"repeat(3,1fr)"}}>
+          {TESTIMONIALS.slice(0,3).map((t,i)=>(
+            <Reveal key={t.name} delay={i*90}>
+              <div className="card quote-card">
+                <StarRow n={t.rating}/>
+                <p style={{fontStyle:"italic",fontSize:14.5}}>"{t.text}"</p>
+                <div className="quote-author">
+                  <div className="mini-avatar" style={{background:"var(--teal-600)"}}>{t.name.split(" ").map(w=>w[0]).join("")}</div>
+                  <div>
+                    <div style={{fontWeight:700,fontSize:14}}>{t.name}</div>
+                    <div style={{fontSize:12,color:"var(--ink-soft)"}}>{t.service}</div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+      <style>{"@media(max-width:900px){.section .grid{grid-template-columns:1fr 1fr !important;}}@media(max-width:600px){.section .grid{grid-template-columns:1fr !important;}}"}</style>
+    </section>
+  );
+}
+
+function FAQItem({item,open,onClick}){
+  const ref = useRef(null);
+  return (
+    <div className="faq-item">
+      <button className="faq-q" onClick={onClick} aria-expanded={open}>
+        {item.q}
+        <ChevronDown size={20} style={{transition:"transform .3s",transform:open?"rotate(180deg)":"none",flexShrink:0,color:"var(--teal-600)"}}/>
+      </button>
+      <div className="faq-a" style={{maxHeight:open? (ref.current? ref.current.scrollHeight+"px":"400px"):"0px"}}>
+        <div className="faq-a-inner" ref={ref}><p>{item.a}</p></div>
+      </div>
+    </div>
+  );
+}
+
+function FAQSection(){
+  const [openIdx,setOpenIdx] = useState(0);
+  return (
+    <section className="section">
+      <div className="container" style={{maxWidth:760}}>
+        <Reveal className="center" style={{marginBottom:40}}>
+          <div className="center">
+            <span className="eyebrow">Good to know</span>
+            <h2 style={{fontSize:"clamp(26px,3.4vw,36px)"}}>Frequently Asked Questions</h2>
+          </div>
+        </Reveal>
+        <Reveal>
+          <div>
+            {FAQS.map((item,i)=>(
+              <FAQItem key={item.q} item={item} open={openIdx===i} onClick={()=>setOpenIdx(openIdx===i?-1:i)}/>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function ContactMini({setPage}){
+  return (
+    <section className="section" style={{background:"var(--teal-50)"}}>
+      <div className="container two-col">
+        <Reveal>
+          <span className="eyebrow">Find us</span>
+          <h2 style={{fontSize:"clamp(24px,3.2vw,32px)",marginBottom:18}}>Visit the Clinic</h2>
+          <div style={{display:"flex",gap:14,marginBottom:18}}>
+            <div className="icon-wrap" style={{background:"#fff"}}><MapPinIcon size={20}/></div>
+            <div><p style={{fontWeight:700,color:"var(--ink)"}}>214 Ashgrove Lane, Suite 3</p><p style={{fontSize:14}}>Meridian, TX 75001</p></div>
+          </div>
+          <div style={{display:"flex",gap:14,marginBottom:18}}>
+            <div className="icon-wrap" style={{background:"#fff"}}><ClockIcon size={20}/></div>
+            <div><p style={{fontWeight:700,color:"var(--ink)"}}>Mon–Fri: 8am–6pm</p><p style={{fontSize:14}}>Sat: 9am–2pm · Sun: Closed</p></div>
+          </div>
+          <div style={{display:"flex",gap:14,marginBottom:26}}>
+            <div className="icon-wrap" style={{background:"#fff"}}><PhoneIcon size={20}/></div>
+            <div><p style={{fontWeight:700,color:"var(--ink)"}}>(555) 213-9080</p><p style={{fontSize:14}}>24/7 emergency line</p></div>
+          </div>
+          <button className="btn btn-primary" onClick={()=>setPage("contact")}>Get in Touch</button>
+        </Reveal>
+        <Reveal delay={100}>
+          <div className="map-frame">
+            <iframe title="Clinic location map" width="100%" height="360" style={{border:0,display:"block"}} loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=dental+clinic&output=embed"></iframe>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function HomePage({setPage,goBooking}){
+  return (
+    <div>
+      <Hero setPage={setPage}/>
+      <FeaturedServices setPage={setPage}/>
+      <WhyChooseUs/>
+      <DoctorsPreview goBooking={goBooking}/>
+      <StatsBar/>
+      <TestimonialsSection/>
+      <FAQSection/>
+      <ContactMini setPage={setPage}/>
+    </div>
+  );
+}
+
+/* ---------------- ABOUT PAGE ---------------- */
+function AboutPage(){
+  const timeline = [
+    {y:"2008",t:"Meridian Dental opens",d:"Founded by Dr. Alina Voss with a single chair and a simple promise: explain before you treat."},
+    {y:"2013",t:"Pediatric wing added",d:"Dr. Priya Nathan joins to build a dedicated, kid-paced dental program."},
+    {y:"2018",t:"Digital imaging upgrade",d:"Full switch to 3D scanning and guided implant placement, cutting average implant time by a third."},
+    {y:"2024",t:"12,000th patient milestone",d:"Four dentists, one shared chart system, and a waitlist that finally caught up to demand."},
+  ];
+  return (
+    <div>
+      <div className="page-hero">
+        <div className="container">
+          <Reveal className="center"><div className="center"><span className="eyebrow">Our story</span><h1>Built by people who used to dread the dentist too.</h1><p>Meridian started as a reaction against rushed, impersonal dental visits — and it's stayed that way for 18 years.</p></div></Reveal>
+        </div>
+      </div>
+      <section className="section">
+        <div className="container two-col">
+          <Reveal>
+            <span className="eyebrow">Our mission</span>
+            <h2 style={{fontSize:"clamp(24px,3vw,32px)",marginBottom:16}}>Dentistry you can actually understand.</h2>
+            <p style={{marginBottom:14}}>We believe most dental anxiety isn't about pain — it's about not knowing what's happening or why. So every treatment plan at Meridian comes with a plain-language explanation, a visual if it helps, and an honest cost estimate before anything begins.</p>
+            <p>That philosophy is why patients stay with us for over a decade on average, and why nearly a third of our new patients arrive through referrals rather than ads.</p>
+          </Reveal>
+          <Reveal delay={100}>
+            <div className="card" style={{padding:32}}>
+              <h3 style={{marginBottom:18,fontSize:19}}>What we value</h3>
+              {[["Transparency","No treatment starts without a clear estimate and explanation."],["Gentleness","Every dentist is trained in anxiety-reducing technique."],["Precision","Digital imaging replaces guesswork wherever possible."]].map(([t,d])=>(
+                <div key={t} style={{display:"flex",gap:12,marginBottom:16}}>
+                  <div style={{marginTop:2,color:"var(--teal-600)"}}><CheckIcon size={18}/></div>
+                  <div><p style={{fontWeight:700,color:"var(--ink)"}}>{t}</p><p style={{fontSize:13.5}}>{d}</p></div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+      <section className="section" style={{background:"var(--teal-50)"}}>
+        <div className="container" style={{maxWidth:760}}>
+          <Reveal className="center" style={{marginBottom:44}}><div className="center"><span className="eyebrow">Milestones</span><h2 style={{fontSize:"clamp(24px,3vw,32px)"}}>18 Years, One Waiting Room at a Time</h2></div></Reveal>
+          <div>
+            {timeline.map((it,i)=>(
+              <Reveal key={it.y} delay={i*90}>
+                <div style={{display:"flex",gap:22,marginBottom:32}}>
+                  <div style={{width:70,flexShrink:0,fontFamily:"Fraunces,serif",fontWeight:700,fontSize:20,color:"var(--teal-700)"}}>{it.y}</div>
+                  <div style={{borderLeft:"2px solid var(--line)",paddingLeft:22,paddingBottom:4}}>
+                    <p style={{fontWeight:700,color:"var(--ink)",marginBottom:4}}>{it.t}</p>
+                    <p style={{fontSize:14}}>{it.d}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+      <StatsBar/>
+    </div>
+  );
+}
+
+/* ---------------- SERVICES PAGE ---------------- */
+function ServicesPage({goBooking}){
+  return (
+    <div>
+      <div className="page-hero">
+        <div className="container">
+          <Reveal className="center"><div className="center"><span className="eyebrow">Full service list</span><h1>Dental Services</h1><p>Every treatment plan starts with a conversation, an estimate, and no pressure to decide on the spot.</p></div></Reveal>
+        </div>
+      </div>
+      <section className="section">
+        <div className="container grid" style={{gridTemplateColumns:"1fr 1fr"}}>
+          {SERVICES.map((s,i)=>{
+            const Ic = s.icon;
+            return (
+              <Reveal key={s.id} delay={(i%2)*80}>
+                <div className="card" style={{padding:30,display:"flex",gap:18}}>
+                  <div className="icon-wrap"><Ic size={24}/></div>
+                  <div>
+                    <h3 style={{fontSize:18,marginBottom:8}}>{s.name}</h3>
+                    <p style={{fontSize:14,marginBottom:10}}>{s.detail}</p>
+                    <button className="btn btn-outline btn-sm" onClick={()=>goBooking(null,s.id)}>Book this service</button>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+        <style>{"@media(max-width:760px){.section .grid{grid-template-columns:1fr !important;}}"}</style>
+      </section>
+    </div>
+  );
+}
+
+/* ---------------- DOCTORS PAGE ---------------- */
+function DoctorsPage({goBooking}){
+  return (
+    <div>
+      <div className="page-hero">
+        <div className="container">
+          <Reveal className="center"><div className="center"><span className="eyebrow">Our clinicians</span><h1>Meet the Dentists</h1><p>Four specialists, one shared standard: explain everything, rush nothing.</p></div></Reveal>
+        </div>
+      </div>
+      <section className="section">
+        <div className="container grid" style={{gridTemplateColumns:"repeat(4,1fr)"}}>
+          {DOCTORS.map((d,i)=>(
+            <Reveal key={d.id} delay={i*80}>
+              <DoctorCard doc={d} onSelect={goBooking} cta="Book with this dentist"/>
+            </Reveal>
+          ))}
+        </div>
+        <style>{"@media(max-width:920px){.section .grid{grid-template-columns:1fr 1fr !important;}}@media(max-width:560px){.section .grid{grid-template-columns:1fr !important;}}"}</style>
+      </section>
+    </div>
+  );
+}
+
+/* ---------------- BOOKING PAGE ---------------- */
+function BookingPage({prefill}){
+  const [form,setForm] = useState({
+    name:"",email:"",phone:"",service:prefill?.service || "",doctor:prefill?.doctor || "",date:"",time:"",notes:""
+  });
+  const [errors,setErrors] = useState({});
+  const [status,setStatus] = useState("idle"); // idle | submitting | success
+  const [recent,setRecent] = useState([]);
+
+  useEffect(()=>{
+    if(prefill){
+      setForm(f=>({...f, service:prefill.service||f.service, doctor:prefill.doctor||f.doctor}));
+    }
+  },[prefill]);
+
+  const todayStr = new Date().toISOString().split("T")[0];
+
+  const validate = ()=>{
+    const e = {};
+    if(!form.name.trim()) e.name = "Please enter your full name.";
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = "Enter a valid email address.";
+    if(!/^[\d\s+()-]{7,}$/.test(form.phone)) e.phone = "Enter a valid phone number.";
+    if(!form.service) e.service = "Select a service.";
+    if(!form.doctor) e.doctor = "Select a dentist.";
+    if(!form.date) e.date = "Choose a date.";
+    else if(form.date < todayStr) e.date = "Date can't be in the past.";
+    if(!form.time) e.time = "Pick a time slot.";
+    setErrors(e);
+    return Object.keys(e).length===0;
+  };
+
+  const update = (k,v)=> setForm(f=>({...f,[k]:v}));
+
+  const submit = async (ev)=>{
+    ev.preventDefault();
+    if(!validate()) return;
+    setStatus("submitting");
+    /* Real integration point: send via EmailJS here, e.g.
+       emailjs.send('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID', form, 'YOUR_PUBLIC_KEY')
+       See the setup notes shared alongside this file. */
+    const ok = await saveRecord("appointment", form);
+    setStatus("success");
+    if(ok){
+      setRecent(r=>[{...form, id:Date.now()}, ...r].slice(0,3));
+    }
+  };
+
+  const resetForm = ()=>{
+    setForm({name:"",email:"",phone:"",service:"",doctor:"",date:"",time:"",notes:""});
+    setStatus("idle");
+    setErrors({});
+  };
+
+  const selectedDoctor = DOCTORS.find(d=>d.id===form.doctor);
+
+  return (
+    <div>
+      <div className="page-hero">
+        <div className="container">
+          <Reveal className="center"><div className="center"><span className="eyebrow">Reserve your visit</span><h1>Book an Appointment</h1><p>Pick a service, a dentist, and a slot that works. We'll confirm by email shortly after.</p></div></Reveal>
+        </div>
+      </div>
+      <section className="section" style={{paddingTop:20}}>
+        <div className="container" style={{maxWidth:820}}>
+          {status==="success" ? (
+            <Reveal>
+              <div className="success-panel">
+                <div className="success-icon"><CheckIcon size={28}/></div>
+                <h3 style={{fontSize:22,marginBottom:10}}>Request received, {form.name.split(" ")[0]}!</h3>
+                <p style={{maxWidth:440,margin:"0 auto 22px"}}>We've logged your request for <b>{SERVICES.find(s=>s.id===form.service)?.name}</b> with <b>{selectedDoctor?.name}</b> on <b>{form.date}</b> at <b>{form.time}</b>. Our front desk will confirm by email at {form.email} within one business day.</p>
+                <button className="btn btn-primary btn-sm" onClick={resetForm}>Book Another Appointment</button>
+              </div>
+            </Reveal>
+          ) : (
+          <Reveal>
+            <form className="card" style={{padding:36}} onSubmit={submit} noValidate>
+              <h3 style={{fontSize:19,marginBottom:22}}>Your Details</h3>
+              <div className="form-grid" style={{marginBottom:18}}>
+                <div className={"field "+(errors.name?"error":"")}>
+                  <label htmlFor="name">Full Name</label>
+                  <input id="name" type="text" placeholder="Jane Doe" value={form.name} onChange={e=>update("name",e.target.value)}/>
+                  {errors.name && <span className="field-error">{errors.name}</span>}
+                </div>
+                <div className={"field "+(errors.phone?"error":"")}>
+                  <label htmlFor="phone">Phone Number</label>
+                  <input id="phone" type="tel" placeholder="(555) 123-4567" value={form.phone} onChange={e=>update("phone",e.target.value)}/>
+                  {errors.phone && <span className="field-error">{errors.phone}</span>}
+                </div>
+              </div>
+              <div className={"field "+(errors.email?"error":"")} style={{marginBottom:18}}>
+                <label htmlFor="email">Email Address</label>
+                <input id="email" type="email" placeholder="jane@email.com" value={form.email} onChange={e=>update("email",e.target.value)}/>
+                {errors.email && <span className="field-error">{errors.email}</span>}
+              </div>
+
+              <h3 style={{fontSize:19,margin:"28px 0 16px"}}>Service</h3>
+              <div className={"field "+(errors.service?"error":"")} style={{marginBottom:8}}>
+                <select value={form.service} onChange={e=>update("service",e.target.value)}>
+                  <option value="">Select a service…</option>
+                  {SERVICES.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}
+                </select>
+                {errors.service && <span className="field-error">{errors.service}</span>}
+              </div>
+
+              <h3 style={{fontSize:19,margin:"28px 0 16px"}}>Choose a Dentist</h3>
+              <div className={"doctor-pick "+(errors.doctor?"error":"")}>
+                {DOCTORS.map(d=>(
+                  <button type="button" key={d.id} className={"doctor-pick-item "+(form.doctor===d.id?"selected":"")} onClick={()=>update("doctor",d.id)}>
+                    <span className="mini-avatar-sm" style={{background:d.gradient}}>{d.name.split(" ")[2]?.[0] || d.name.split(" ")[1][0]}</span>
+                    {d.name}
+                  </button>
+                ))}
+              </div>
+              {errors.doctor && <span className="field-error">{errors.doctor}</span>}
+
+              <h3 style={{fontSize:19,margin:"28px 0 16px"}}>Date & Time</h3>
+              <div className="form-grid" style={{marginBottom:18}}>
+                <div className={"field "+(errors.date?"error":"")}>
+                  <label htmlFor="date">Preferred Date</label>
+                  <input id="date" type="date" min={todayStr} value={form.date} onChange={e=>update("date",e.target.value)}/>
+                  {errors.date && <span className="field-error">{errors.date}</span>}
+                </div>
+                <div className="field">
+                  <label>&nbsp;</label>
+                  <p style={{fontSize:13,marginTop:6}}>Pick a time slot below once you've chosen a date.</p>
+                </div>
+              </div>
+              <div className="time-grid" style={{marginBottom:8}}>
+                {TIME_SLOTS.map(t=>(
+                  <button type="button" key={t} disabled={!form.date} className={"time-slot "+(form.time===t?"selected":"")} onClick={()=>update("time",t)}>{t}</button>
+                ))}
+              </div>
+              {errors.time && <span className="field-error">{errors.time}</span>}
+
+              <div className="field" style={{margin:"24px 0"}}>
+                <label htmlFor="notes">Notes (optional)</label>
+                <textarea id="notes" rows="3" placeholder="Anything we should know before your visit?" value={form.notes} onChange={e=>update("notes",e.target.value)}></textarea>
+              </div>
+
+              <button className="btn btn-primary" type="submit" disabled={status==="submitting"} style={{width:"100%"}}>
+                {status==="submitting" ? "Submitting…" : "Confirm Appointment Request"}
+              </button>
+              <p style={{fontSize:12.5,marginTop:12,textAlign:"center"}}>This sends a request — our front desk confirms every booking by email or phone before it's final.</p>
+            </form>
+          </Reveal>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ---------------- REVIEWS PAGE ---------------- */
+function ReviewsPage(){
+  const [filter,setFilter] = useState("All");
+  const services = ["All", ...Array.from(new Set(TESTIMONIALS.map(t=>t.service)))];
+  const filtered = filter==="All" ? TESTIMONIALS : TESTIMONIALS.filter(t=>t.service===filter);
+  return (
+    <div>
+      <div className="page-hero">
+        <div className="container">
+          <Reveal className="center"><div className="center"><span className="eyebrow">Real feedback</span><h1>Patient Reviews</h1><p>4.9 out of 5 average across 1,200+ verified visits.</p></div></Reveal>
+        </div>
+      </div>
+      <section className="section" style={{paddingTop:10}}>
+        <div className="container two-col" style={{marginBottom:56,alignItems:"start"}}>
+          <Reveal>
+            <div className="card" style={{padding:30}}>
+              <div style={{display:"flex",alignItems:"baseline",gap:10,marginBottom:6}}>
+                <span style={{fontFamily:"Fraunces,serif",fontSize:44,fontWeight:700,color:"var(--teal-900)"}}>4.9</span>
+                <span style={{color:"var(--ink-soft)"}}>/ 5</span>
+              </div>
+              <StarRow n={5}/>
+              <p style={{fontSize:13,marginTop:8,marginBottom:22}}>Based on 1,204 verified patient reviews</p>
+              {RATING_BREAKDOWN.map(r=>(
+                <div className="rbar-row" key={r.s}>
+                  <span style={{width:36}}>{r.s} ★</span>
+                  <div className="rbar-track"><div className="rbar-fill" style={{width:r.pct+"%"}}></div></div>
+                  <span style={{width:34,textAlign:"right",color:"var(--ink-soft)",fontWeight:600}}>{r.pct}%</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+          <Reveal delay={100}>
+            <div>
+              <p style={{marginBottom:14,fontWeight:700,color:"var(--ink)"}}>Filter by service</p>
+              <div className="tag-row">
+                {services.map(s=>(
+                  <button key={s} className="btn btn-sm" style={{background:filter===s?"var(--teal-700)":"#fff",color:filter===s?"#fff":"var(--ink)",border:"1.5px solid "+(filter===s?"var(--teal-700)":"var(--line)")}} onClick={()=>setFilter(s)}>{s}</button>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+        <div className="container grid" style={{gridTemplateColumns:"repeat(3,1fr)"}}>
+          {filtered.map((t,i)=>(
+            <Reveal key={t.name+i} delay={(i%3)*70}>
+              <div className="card quote-card">
+                <StarRow n={t.rating}/>
+                <p style={{fontStyle:"italic",fontSize:14.5}}>"{t.text}"</p>
+                <div className="quote-author">
+                  <div className="mini-avatar" style={{background:"var(--teal-600)"}}>{t.name.split(" ").map(w=>w[0]).join("")}</div>
+                  <div>
+                    <div style={{fontWeight:700,fontSize:14}}>{t.name}</div>
+                    <div style={{fontSize:12,color:"var(--ink-soft)"}}>{t.service}</div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <style>{"@media(max-width:900px){.section .grid{grid-template-columns:1fr 1fr !important;}}@media(max-width:600px){.section .grid{grid-template-columns:1fr !important;}}"}</style>
+      </section>
+    </div>
+  );
+}
+
+/* ---------------- BLOG PAGE ---------------- */
+function BlogPage(){
+  const [active,setActive] = useState(null);
+  if(active){
+    return (
+      <div>
+        <div className="page-hero" style={{paddingBottom:0}}>
+          <div className="container" style={{textAlign:"left",maxWidth:760}}>
+            <button className="btn btn-outline btn-sm" onClick={()=>setActive(null)} style={{marginBottom:24}}>← Back to all articles</button>
+            <span className="badge" style={{marginBottom:14}}>{active.tag}</span>
+            <h1 style={{fontSize:"clamp(26px,3.6vw,40px)",textAlign:"left"}}>{active.title}</h1>
+            <p style={{textAlign:"left",marginTop:10}}>{active.read}</p>
+          </div>
+        </div>
+        <section className="section">
+          <div className="container" style={{maxWidth:760}}>
+            <Reveal>
+              <div className="card blog-detail">
+                <p style={{fontSize:16,lineHeight:1.8,color:"var(--ink)"}}>{active.body}</p>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </div>
+    );
+  }
+  return (
+    <div>
+      <div className="page-hero">
+        <div className="container">
+          <Reveal className="center"><div className="center"><span className="eyebrow">Dental tips</span><h1>The Meridian Blog</h1><p>Short, practical answers to the questions we hear most in the chair.</p></div></Reveal>
+        </div>
+      </div>
+      <section className="section">
+        <div className="container grid" style={{gridTemplateColumns:"repeat(3,1fr)"}}>
+          {BLOG_POSTS.map((b,i)=>(
+            <Reveal key={b.id} delay={(i%3)*70}>
+              <div className="card blog-card" onClick={()=>{setActive(b);window.scrollTo({top:0,behavior:"smooth"});}} style={{cursor:"pointer"}}>
+                <div className="blog-thumb" style={{background:b.gradient}}>
+                  <ToothIcon size={34} style={{color:"var(--teal-700)",opacity:0.5}}/>
+                </div>
+                <div className="blog-body">
+                  <span className="blog-tag">{b.tag}</span>
+                  <h3 style={{fontSize:17,lineHeight:1.3}}>{b.title}</h3>
+                  <p style={{fontSize:14}}>{b.excerpt}</p>
+                  <div className="blog-meta">{b.read}</div>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <style>{"@media(max-width:900px){.section .grid{grid-template-columns:1fr 1fr !important;}}@media(max-width:600px){.section .grid{grid-template-columns:1fr !important;}}"}</style>
+      </section>
+    </div>
+  );
+}
+
+/* ---------------- CONTACT PAGE ---------------- */
+function ContactPage(){
+  const [form,setForm] = useState({name:"",email:"",subject:"",message:""});
+  const [errors,setErrors] = useState({});
+  const [status,setStatus] = useState("idle");
+
+  const validate = ()=>{
+    const e = {};
+    if(!form.name.trim()) e.name = "Please enter your name.";
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = "Enter a valid email address.";
+    if(!form.subject.trim()) e.subject = "Add a short subject.";
+    if(form.message.trim().length < 10) e.message = "Message should be at least 10 characters.";
+    setErrors(e);
+    return Object.keys(e).length===0;
+  };
+
+  const submit = async (ev)=>{
+    ev.preventDefault();
+    if(!validate()) return;
+    setStatus("submitting");
+    /* Real integration point: emailjs.send('SERVICE_ID','TEMPLATE_ID', form, 'PUBLIC_KEY') */
+    await saveRecord("contact-message", form);
+    setStatus("success");
+  };
+
+  return (
+    <div>
+      <div className="page-hero">
+        <div className="container">
+          <Reveal className="center"><div className="center"><span className="eyebrow">We'd love to hear from you</span><h1>Contact Us</h1><p>Questions about insurance, treatment, or scheduling — send it over, we reply within one business day.</p></div></Reveal>
+        </div>
+      </div>
+      <section className="section" style={{paddingTop:10}}>
+        <div className="container two-col" style={{alignItems:"start"}}>
+          <Reveal>
+            {status==="success" ? (
+              <div className="success-panel">
+                <div className="success-icon"><MailIcon size={26}/></div>
+                <h3 style={{fontSize:20,marginBottom:8}}>Message sent, {form.name.split(" ")[0]}!</h3>
+                <p>We've received your note and will reply to {form.email} within one business day.</p>
+              </div>
+            ) : (
+              <form className="card" style={{padding:32}} onSubmit={submit} noValidate>
+                <div className="form-grid" style={{marginBottom:18}}>
+                  <div className={"field "+(errors.name?"error":"")}>
+                    <label htmlFor="cname">Name</label>
+                    <input id="cname" value={form.name} onChange={e=>setForm(f=>({...f,name:e.target.value}))} placeholder="Your name"/>
+                    {errors.name && <span className="field-error">{errors.name}</span>}
+                  </div>
+                  <div className={"field "+(errors.email?"error":"")}>
+                    <label htmlFor="cemail">Email</label>
+                    <input id="cemail" type="email" value={form.email} onChange={e=>setForm(f=>({...f,email:e.target.value}))} placeholder="you@email.com"/>
+                    {errors.email && <span className="field-error">{errors.email}</span>}
+                  </div>
+                </div>
+                <div className={"field "+(errors.subject?"error":"")} style={{marginBottom:18}}>
+                  <label htmlFor="csubject">Subject</label>
+                  <input id="csubject" value={form.subject} onChange={e=>setForm(f=>({...f,subject:e.target.value}))} placeholder="What's this about?"/>
+                  {errors.subject && <span className="field-error">{errors.subject}</span>}
+                </div>
+                <div className={"field "+(errors.message?"error":"")} style={{marginBottom:22}}>
+                  <label htmlFor="cmessage">Message</label>
+                  <textarea id="cmessage" rows="5" value={form.message} onChange={e=>setForm(f=>({...f,message:e.target.value}))} placeholder="Tell us a bit more…"></textarea>
+                  {errors.message && <span className="field-error">{errors.message}</span>}
+                </div>
+                <button className="btn btn-primary" type="submit" disabled={status==="submitting"} style={{width:"100%"}}>{status==="submitting"?"Sending…":"Send Message"}</button>
+              </form>
+            )}
+          </Reveal>
+          <Reveal delay={100}>
+            <div>
+              <div className="map-frame" style={{marginBottom:24}}>
+                <iframe title="Clinic location" width="100%" height="260" style={{border:0,display:"block"}} loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=dental+clinic&output=embed"></iframe>
+              </div>
+              <div className="card" style={{padding:26}}>
+                {[[MapPinIcon,"214 Ashgrove Lane, Suite 3, Meridian, TX 75001"],[PhoneIcon,"(555) 213-9080 — 24/7 emergency line"],[MailIcon,"hello@meridiandental.example"],[ClockIcon,"Mon–Fri 8am–6pm · Sat 9am–2pm"]].map(([Ic,txt],i)=>(
+                  <div key={i} style={{display:"flex",gap:12,alignItems:"center",marginBottom:i<3?16:0}}>
+                    <div className="icon-wrap" style={{width:40,height:40,background:"var(--teal-50)"}}><Ic size={18}/></div>
+                    <p style={{fontSize:14,color:"var(--ink)"}}>{txt}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ---------------- APP ---------------- */
+function App(){
+  const [page,setPage] = useState("home");
+  const [prefill,setPrefill] = useState(null);
+
+  const goBooking = (doc,serviceId)=>{
+    setPrefill({doctor: doc? doc.id : null, service: serviceId || null});
+    setPage("booking");
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+
+  let content;
+  if(page==="home") content = <HomePage setPage={setPage} goBooking={goBooking}/>;
+  else if(page==="about") content = <AboutPage/>;
+  else if(page==="services") content = <ServicesPage goBooking={goBooking}/>;
+  else if(page==="doctors") content = <DoctorsPage goBooking={goBooking}/>;
+  else if(page==="booking") content = <BookingPage prefill={prefill}/>;
+  else if(page==="reviews") content = <ReviewsPage/>;
+  else if(page==="blog") content = <BlogPage/>;
+  else if(page==="contact") content = <ContactPage/>;
+
+  return (
+    <div>
+      <Navbar page={page} setPage={setPage}/>
+      {content}
+      <Footer setPage={setPage}/>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
